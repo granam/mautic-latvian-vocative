@@ -1,0 +1,15 @@
+BUNDLE = GranamLatvianVocativeBundle
+CORE_VERSION = 1.0.2
+CORE_DIR ?= var/core-$(CORE_VERSION)
+
+include $(CORE_DIR)/tools/plugin.mk
+
+var/core-$(CORE_VERSION)/tools/plugin.mk:
+	git clone --quiet --depth 1 --branch $(CORE_VERSION) https://github.com/granam/mautic-vocative-core.git var/core-$(CORE_VERSION)
+
+# The license has to stay with the copy.
+LIBRARY_SOURCE = $(CELL_DIR)/vendor/granam/latvian-vocative
+library::
+	$(BUNDLE_LIBRARY) $(LIBRARY_SOURCE)/src 'Granam\LatvianVocative' Library '$(BUNDLE_NAMESPACE)\Library' \
+		LatvianName.php Gender.php
+	cp $(LIBRARY_SOURCE)/LICENSE Library/
