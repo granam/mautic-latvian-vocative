@@ -19,6 +19,8 @@ hint: use `CTRL+SHIFT+V` to insert copied text without formatting, also check th
 for unwanted formatting
 - names of women stay as they are, `[Anna|vocative]` = `Anna`. A family name of a man is converted too,
 `[Toms Ozols|vocative]` = `Tom Ozol`, and names in capitals work as well, `[JĀNIS BĒRZIŅŠ|vocative]` = `JĀNI BĒRZIŅ`
+- a note in brackets is left out, `[Jānis (VIP)|vocative]` = `Jāni`, and so is one in square brackets
+- formatting stays, `[<b>Jānis</b>|vocative]` = `<b>Jāni</b>`, but an alias replaces the name with its formatting
 - you can use it even in the subject of your email
 - it works also if Mautic sends emails in batches, as it does with Amazon SES, SparkPost or Mailjet
 - the gender comes from *kungs*, *kundze* or an adjective such as *Cienījamais*, else from the ending of the name, so
